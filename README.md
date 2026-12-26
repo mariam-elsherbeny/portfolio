@@ -12,3 +12,6 @@ GitHub Actions deploys the repository root to GitHub Pages on every push to `mai
 
 
 Portfolio source is maintained in this repository and deployed with GitHub Actions.
+
+
+Deployed with GitHub Pages using the Actions workflow.
