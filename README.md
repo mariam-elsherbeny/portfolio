@@ -9,3 +9,6 @@ Open `index.html` in a browser.
 ## Deploy
 
 GitHub Actions deploys the repository root to GitHub Pages on every push to `main`.
+
+
+Portfolio source is maintained in this repository and deployed with GitHub Actions.
