@@ -474,69 +474,19 @@ h2 em {
   background: #f9e9ee;
 }
 
-.doodle-board {
-  width: 190px;
-  height: 150px;
-  border: 2px solid #4d3a52;
-  border-radius: 10px;
-  background: #fffafc;
-  position: relative;
-  box-shadow: 7px 8px 0 #e5bdce;
-  transform: rotate(3deg);
-}
 
-.doodle-star {
-  position: absolute;
-  top: 13px;
-  left: 20px;
-  color: #c46e99;
-  font-size: 35px;
-}
 
-.doodle-circle {
-  position: absolute;
-  width: 58px;
-  height: 58px;
-  border: 4px solid #a78bb6;
-  border-radius: 50%;
-  top: 28px;
-  right: 24px;
-}
 
-.doodle-line {
-  position: absolute;
-  width: 65px;
-  height: 4px;
-  background: #d18aab;
-  left: 25px;
-  bottom: 35px;
-  transform: rotate(-22deg);
-  border-radius: 5px;
-}
 
-.doodle-face {
-  position: absolute;
-  right: 39px;
-  bottom: 17px;
-  font: 700 26px var(--display);
-  color: #513b57;
-}
 
-.doodle-caption {
-  position: absolute;
-  left: 20px;
-  bottom: 12px;
-  font: 9px var(--mono);
-  color: #967b96;
-}
 
-.pixel-heart {
-  position: absolute;
-  right: 22px;
-  top: 24px;
-  color: #c66e98;
-  font-size: 24px;
-}
+
+
+
+
+
+
+
 
 .twin-visual {
   background: #eee9f5;
@@ -1511,10 +1461,6 @@ html[data-theme="dark"] .contact-spark {
   font-size: 11px;
 }
 
-.architecture-section {
-  padding-top: 60px;
-}
-
 .architecture-panel {
   overflow: hidden;
   border: 1px solid var(--line);
@@ -1653,10 +1599,6 @@ html[data-theme="dark"] .contact-spark {
 .architecture-detail-foot .mono {
   flex: 0 0 auto;
   font-size: 9px;
-}
-
-.notebook-section {
-  padding-top: 40px;
 }
 
 .notebook-grid {
@@ -1810,6 +1752,130 @@ html[data-theme="dark"] .architecture-stage.is-active {
 
 @media (prefers-reduced-motion: reduce) {
   .architecture-project,.architecture-stage {
+    transition: none;
+  }
+}
+
+
+/* A single Lab workspace keeps deep technical content discoverable without stacking more sections. */
+.lab-section {
+  padding-top: 82px;
+}
+
+.lab-switcher {
+  display: inline-flex;
+  gap: 5px;
+  padding: 5px;
+  margin: 0 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+}
+
+.lab-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font: 600 11px var(--sans);
+  cursor: pointer;
+  transition: background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;
+}
+
+.lab-tab span {
+  color: var(--label-ink);
+  font: 9px var(--mono);
+}
+
+.lab-tab:hover {
+  color: var(--rose);
+  transform: translateY(-1px);
+}
+
+.lab-tab.is-active {
+  background: var(--deep-surface);
+  color: var(--deep-surface-text);
+}
+
+.lab-tab.is-active span {
+  color: #efb8d0;
+}
+
+.lab-view[hidden] {
+  display: none !important;
+}
+
+.lab-view .architecture-panel {
+  margin-top: 0;
+}
+
+.lab-view .notebook-grid {
+  margin-top: 0;
+}
+
+.architecture-stage::after {
+  display: none !important;
+}
+
+.toolbox-wrap {
+  margin-top: 54px;
+  padding-top: 38px;
+  padding-bottom: 10px;
+  border-top: 1px solid rgba(81,59,87,.14);
+}
+
+.toolbox-wrap .section-heading {
+  margin-bottom: 24px;
+}
+
+.toolbox-wrap .section-heading h2 {
+  font-size: clamp(30px,3.5vw,42px);
+}
+
+html[data-theme="dark"] .toolbox-wrap {
+  border-color: var(--line);
+}
+
+html[data-theme="dark"] .lab-switcher {
+  background: var(--paper);
+  border-color: var(--line);
+}
+
+html[data-theme="dark"] .lab-tab.is-active {
+  background: var(--deep-surface);
+  color: var(--deep-surface-text);
+}
+
+@media (max-width: 650px) {
+  .lab-section {
+    padding-top: 60px;
+  }
+
+  .lab-switcher {
+    display: flex;
+    width: 100%;
+  }
+
+  .lab-tab {
+    flex: 1;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 8px;
+    font-size: 10px;
+  }
+
+  .toolbox-wrap {
+    margin-top: 36px;
+    padding-top: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-tab {
     transition: none;
   }
 }
