@@ -1404,72 +1404,412 @@ html[data-theme="dark"] .contact-spark {
 
 
 /* Evidence-first project details, architecture explorer, and engineering notebook. */
-.project-evidence { min-height: 0 !important; margin: -3px 0 14px !important; color: var(--muted); font: 10px/1.65 var(--mono) !important; }
-.project-evidence strong { color: var(--label-ink); font-weight: 500; }
-.project-evidence span { color: var(--rose); padding-inline: 3px; }
-.research-work { margin-top: 62px; padding-top: 35px; border-top: 1px solid var(--line); }
-.research-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 22px; }
-.research-heading h3 { margin: 8px 0 0; font: 600 clamp(24px,3vw,34px)/1.15 var(--display); letter-spacing: -.05em; }
-.research-heading h3 em { color: var(--rose); font-style: normal; }
-.research-heading>p { max-width: 330px; margin: 0; color: var(--muted); font-size: 12px; }
-.research-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
-.research-card { padding: 23px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
-.research-card-top,.notebook-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.status-pill { padding: 4px 8px; border: 1px solid var(--line); border-radius: 99px; color: var(--label-ink); font: 9px var(--mono); }
-.research-card h4 { margin: 18px 0 8px; font: 600 22px var(--display); letter-spacing: -.04em; }
-.research-card>p { color: var(--muted); font-size: 12px; line-height: 1.8; }
-.research-card .tags { margin: 15px 0; }
-.research-card .research-note { min-height: 66px; padding-top: 13px; border-top: 1px solid var(--line); font-size: 11px; }
-.research-card .project-link { display: inline-flex; padding-top: 12px; font-size: 11px; }
-.architecture-section { padding-top: 60px; }
-.architecture-panel { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
-.architecture-projects { display: flex; flex-wrap: wrap; gap: 7px; padding: 17px; border-bottom: 1px solid var(--line); background: var(--blush); }
-.architecture-project { border: 1px solid transparent; border-radius: 6px; padding: 9px 12px; background: transparent; color: var(--muted); font: 600 11px var(--sans); cursor: pointer; transition: color .2s,background .2s,border-color .2s,transform .2s; }
-.architecture-project:hover { color: var(--rose); transform: translateY(-2px); }
-.architecture-project.is-active { background: var(--deep-surface); color: var(--deep-surface-text); }
-.architecture-flow { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 9px; padding: 22px 17px; }
-.architecture-stage { position: relative; min-height: 74px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 9px; padding: 11px; border: 1px solid var(--line); border-radius: 7px; background: var(--blush); color: var(--muted); text-align: left; cursor: pointer; transition: transform .2s,border-color .2s,background .2s,color .2s; }
-.architecture-stage:not(:last-child)::after { content: "→"; position: absolute; z-index: 2; right: -12px; top: 25px; color: var(--rose); font-size: 15px; }
-.architecture-stage:hover { transform: translateY(-3px); border-color: var(--pink); }
-.architecture-stage.is-active { border-color: var(--rose); background: color-mix(in srgb,var(--pink) 22%,var(--paper)); color: var(--ink); box-shadow: inset 0 0 0 1px var(--rose); }
-.architecture-stage-number { color: var(--label-ink); font: 9px var(--mono); }
-.architecture-stage-label { font: 600 11px var(--display); }
-.architecture-detail { padding: 25px 28px 27px; border-top: 1px solid var(--line); }
-.architecture-detail-kicker { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.architecture-detail-project { color: var(--muted); font-size: 11px; }
-.architecture-detail h3 { margin: 13px 0 8px; font: 600 25px var(--display); letter-spacing: -.04em; }
-.architecture-detail>p { max-width: 760px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.85; }
-.architecture-detail-foot { display: flex; gap: 14px; margin-top: 22px; padding-top: 15px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 1.7; }
-.architecture-detail-foot .mono { flex: 0 0 auto; font-size: 9px; }
-.notebook-section { padding-top: 40px; }
-.notebook-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
-.notebook-card { padding: 22px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); }
-.notebook-meta { color: var(--label-ink); }
-.notebook-meta>span:last-child { font: 10px var(--mono); opacity: .7; }
-.notebook-card h3 { margin: 20px 0 9px; font: 600 19px/1.25 var(--display); letter-spacing: -.04em; }
-.notebook-card>p { min-height: 58px; margin-bottom: 17px; color: var(--muted); font-size: 12px; line-height: 1.75; }
-.notebook-card details { border-top: 1px solid var(--line); padding-top: 13px; }
-.notebook-card summary { color: var(--label-ink); font-size: 11px; font-weight: 700; cursor: pointer; }
-.notebook-body { padding-top: 10px; }
-.notebook-body p { color: var(--muted); font-size: 11px; line-height: 1.8; }
-.notebook-body strong { color: var(--ink); }
-.notebook-body a { color: var(--rose); font-size: 11px; font-weight: 700; }
-html[data-theme="dark"] .research-card,html[data-theme="dark"] .architecture-panel,html[data-theme="dark"] .notebook-card { background: var(--paper); border-color: var(--line); }
-html[data-theme="dark"] .architecture-projects { background: #241d2a; }
-html[data-theme="dark"] .architecture-stage { background: #302638; }
-html[data-theme="dark"] .architecture-stage.is-active { background: #493448; color: var(--ink); }
-@media (max-width: 900px) { .architecture-flow { grid-template-columns: repeat(3,minmax(0,1fr)); } .architecture-stage:nth-child(3)::after { display: none; } .notebook-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-@media (max-width: 650px) {
-  .research-grid,.notebook-grid { grid-template-columns: 1fr; }
-  .research-heading { display: block; }
-  .research-heading>p { margin-top: 12px; }
-  .architecture-flow { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
-  .architecture-stage:nth-child(3)::after { display: block; }
-  .architecture-stage:nth-child(even)::after { display: none; }
-  .architecture-detail { padding: 20px; }
-  .architecture-detail-foot { flex-direction: column; gap: 5px; }
-  .architecture-projects { gap: 5px; padding: 12px; }
-  .architecture-project { padding: 8px 10px; }
-  .project-evidence { font-size: 9px !important; }
+
+.project-evidence {
+  min-height: 0 !important;
+  margin: -3px 0 14px !important;
+  color: var(--muted);
+  font: 10px/1.65 var(--mono) !important;
 }
-@media (prefers-reduced-motion: reduce) { .architecture-project,.architecture-stage { transition: none; } }
+
+.project-evidence strong {
+  color: var(--label-ink);
+  font-weight: 500;
+}
+
+.project-evidence span {
+  color: var(--rose);
+  padding-inline: 3px;
+}
+
+.research-work {
+  margin-top: 62px;
+  padding-top: 35px;
+  border-top: 1px solid var(--line);
+}
+
+.research-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.research-heading h3 {
+  margin: 8px 0 0;
+  font: 600 clamp(24px,3vw,34px)/1.15 var(--display);
+  letter-spacing: -.05em;
+}
+
+.research-heading h3 em {
+  color: var(--rose);
+  font-style: normal;
+}
+
+.research-heading>p {
+  max-width: 330px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
+}
+
+.research-card {
+  padding: 23px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+
+.research-card-top,.notebook-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-pill {
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--label-ink);
+  font: 9px var(--mono);
+}
+
+.research-card h4 {
+  margin: 18px 0 8px;
+  font: 600 22px var(--display);
+  letter-spacing: -.04em;
+}
+
+.research-card>p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.research-card .tags {
+  margin: 15px 0;
+}
+
+.research-card .research-note {
+  min-height: 66px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+}
+
+.research-card .project-link {
+  display: inline-flex;
+  padding-top: 12px;
+  font-size: 11px;
+}
+
+.architecture-section {
+  padding-top: 60px;
+}
+
+.architecture-panel {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.architecture-projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 17px;
+  border-bottom: 1px solid var(--line);
+  background: var(--blush);
+}
+
+.architecture-project {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 9px 12px;
+  background: transparent;
+  color: var(--muted);
+  font: 600 11px var(--sans);
+  cursor: pointer;
+  transition: color .2s,background .2s,border-color .2s,transform .2s;
+}
+
+.architecture-project:hover {
+  color: var(--rose);
+  transform: translateY(-2px);
+}
+
+.architecture-project.is-active {
+  background: var(--deep-surface);
+  color: var(--deep-surface-text);
+}
+
+.architecture-flow {
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: 9px;
+  padding: 22px 17px;
+}
+
+.architecture-stage {
+  position: relative;
+  min-height: 74px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--blush);
+  color: var(--muted);
+  text-align: left;
+  cursor: pointer;
+  transition: transform .2s,border-color .2s,background .2s,color .2s;
+}
+
+.architecture-stage:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  z-index: 2;
+  right: -12px;
+  top: 25px;
+  color: var(--rose);
+  font-size: 15px;
+}
+
+.architecture-stage:hover {
+  transform: translateY(-3px);
+  border-color: var(--pink);
+}
+
+.architecture-stage.is-active {
+  border-color: var(--rose);
+  background: color-mix(in srgb,var(--pink) 22%,var(--paper));
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--rose);
+}
+
+.architecture-stage-number {
+  color: var(--label-ink);
+  font: 9px var(--mono);
+}
+
+.architecture-stage-label {
+  font: 600 11px var(--display);
+}
+
+.architecture-detail {
+  padding: 25px 28px 27px;
+  border-top: 1px solid var(--line);
+}
+
+.architecture-detail-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.architecture-detail-project {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.architecture-detail h3 {
+  margin: 13px 0 8px;
+  font: 600 25px var(--display);
+  letter-spacing: -.04em;
+}
+
+.architecture-detail>p {
+  max-width: 760px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.architecture-detail-foot {
+  display: flex;
+  gap: 14px;
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.architecture-detail-foot .mono {
+  flex: 0 0 auto;
+  font-size: 9px;
+}
+
+.notebook-section {
+  padding-top: 40px;
+}
+
+.notebook-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 16px;
+}
+
+.notebook-card {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+}
+
+.notebook-meta {
+  color: var(--label-ink);
+}
+
+.notebook-meta>span:last-child {
+  font: 10px var(--mono);
+  opacity: .7;
+}
+
+.notebook-card h3 {
+  margin: 20px 0 9px;
+  font: 600 19px/1.25 var(--display);
+  letter-spacing: -.04em;
+}
+
+.notebook-card>p {
+  min-height: 58px;
+  margin-bottom: 17px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.notebook-card details {
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+
+.notebook-card summary {
+  color: var(--label-ink);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.notebook-body {
+  padding-top: 10px;
+}
+
+.notebook-body p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.notebook-body strong {
+  color: var(--ink);
+}
+
+.notebook-body a {
+  color: var(--rose);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+html[data-theme="dark"] .research-card,html[data-theme="dark"] .architecture-panel,html[data-theme="dark"] .notebook-card {
+  background: var(--paper);
+  border-color: var(--line);
+}
+
+html[data-theme="dark"] .architecture-projects {
+  background: #241d2a;
+}
+
+html[data-theme="dark"] .architecture-stage {
+  background: #302638;
+}
+
+html[data-theme="dark"] .architecture-stage.is-active {
+  background: #493448;
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .architecture-flow {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+
+  .architecture-stage:nth-child(3)::after {
+    display: none;
+  }
+
+  .notebook-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .research-grid,.notebook-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .research-heading {
+    display: block;
+  }
+
+  .research-heading>p {
+    margin-top: 12px;
+  }
+
+  .architecture-flow {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+  }
+
+  .architecture-stage:nth-child(3)::after {
+    display: block;
+  }
+
+  .architecture-stage:nth-child(even)::after {
+    display: none;
+  }
+
+  .architecture-detail {
+    padding: 20px;
+  }
+
+  .architecture-detail-foot {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .architecture-projects {
+    gap: 5px;
+    padding: 12px;
+  }
+
+  .architecture-project {
+    padding: 8px 10px;
+  }
+
+  .project-evidence {
+    font-size: 9px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .architecture-project,.architecture-stage {
+    transition: none;
+  }
+}
