@@ -1576,3 +1576,127 @@ html[data-theme="dark"] .site-footer {
 .skip-link:focus {
   transform: translateY(0)
 }
+
+
+/* Hero refresh: stronger visual balance and purposeful motion. */
+.hero {
+  grid-template-columns: .88fr 1.12fr;
+  gap: clamp(34px, 5vw, 72px);
+}
+
+.hero-art {
+  width: 100%;
+  max-width: 610px;
+  justify-self: end;
+  padding: 30px 22px 34px 16px;
+  isolation: isolate;
+}
+
+.hero-art::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 78%;
+  aspect-ratio: 1;
+  right: 5%;
+  top: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217,198,225,.62), rgba(240,191,211,.18) 58%, transparent 72%);
+  filter: blur(8px);
+  animation: halo-drift 8s ease-in-out infinite alternate;
+}
+
+.art-window {
+  transform: rotate(.4deg);
+  animation: window-drift 7s ease-in-out infinite;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.art-window img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-art:hover .art-window {
+  transform: translateY(-5px) rotate(0deg) scale(1.015);
+  box-shadow: 0 30px 80px #593d5828;
+  animation-play-state: paused;
+}
+
+.sticker-one {
+  animation: sticker-float 5.2s ease-in-out infinite;
+}
+
+.sticker-two {
+  animation: sticker-float-alt 6s ease-in-out infinite;
+}
+
+.spark-one {
+  animation: spark-turn 9s linear infinite;
+}
+
+.spark-two {
+  animation: spark-turn 11s linear infinite reverse;
+}
+
+@keyframes window-drift {
+  0%, 100% { transform: translateY(0) rotate(.4deg); }
+  50% { transform: translateY(-8px) rotate(-.3deg); }
+}
+
+@keyframes sticker-float {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-9px) rotate(-4deg); }
+}
+
+@keyframes sticker-float-alt {
+  0%, 100% { transform: translateY(0) rotate(8deg); }
+  50% { transform: translateY(7px) rotate(12deg); }
+}
+
+@keyframes halo-drift {
+  from { transform: translate3d(-8px, 0, 0) scale(.94); opacity: .7; }
+  to { transform: translate3d(12px, -10px, 0) scale(1.06); opacity: 1; }
+}
+
+@keyframes spark-turn {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .hero-art {
+    padding-inline: 10px;
+  }
+}
+
+@media (max-width: 650px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero-art {
+    width: min(100%, 520px);
+    max-width: 520px;
+    justify-self: center;
+    padding: 18px 12px 24px;
+  }
+  .art-window img {
+    max-height: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art::before,
+  .art-window,
+  .sticker-one,
+  .sticker-two,
+  .spark-one,
+  .spark-two {
+    animation: none;
+  }
+}
