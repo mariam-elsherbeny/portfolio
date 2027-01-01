@@ -178,9 +178,9 @@
       sections: [
         ["The problem", "Classic CAN traffic does not authenticate messages. The project investigates how malicious injections can be distinguished from legitimate traffic in a continuous message stream."],
         ["Approach", "Prepared the HCRL Car-Hacking dataset, engineered 34 causal features from current and preceding messages, and trained four independent LightGBM detectors for DoS, Fuzzy, Gear spoofing, and RPM spoofing."],
-        ["Evaluation", "Used chronological train/validation/test splits, threshold selection on validation data, feature ablations, cross-attack transfer checks, and episode-level alert evaluation. The payload-agnostic experiment exposed the limitations of relying on timing and identity signals alone."],
+        ["Evaluation", "Used contiguous chronological 70/15/15 train/validation/test splits, selected thresholds on validation data, and tested feature ablations, cross-attack transfer, and episode-level alerts. Full-model test F1 was 1.000 for all four attacks; payload-agnostic F1 was 1.000 (DoS), 0.996 (Fuzzy), 0.973 (Gear), and 0.976 (RPM). Every test attack episode was alerted."],
         ["System", "A FastAPI inference service exposes the streaming feature extractor and alert logic. A browser dashboard replays recordings and visualizes detector activity. The demo uses recorded data; it is not connected to a physical vehicle."],
-        ["Limitations", "The benchmark is based on one vehicle and a limited set of attack scenarios. Attack-specific models do not reliably transfer across attack types, and some payload-agnostic configurations produce message-level false positives."]
+        ["Limitations", "The full-model scores partly exploit fixed spoofed payload values in Gear and RPM. Removing payload features still alerted every test episode, but produced about 691 and 639 message-level false positives per minute for Gear and RPM, mostly on the spoofed ID during real attack windows. The clean test windows were only about 126–150 seconds per attack, so this does not establish a long-term zero false-alert rate. The dataset covers one vehicle and a limited attack set; cross-attack transfer is poor."]
       ],
       links: [["Live dashboard", "https://mariam-elsherbeny.github.io/CAN-Bus-hacking/"], ["API docs", "https://can-bus-hacking-production.up.railway.app/docs"], ["Source code", "https://github.com/mariam-elsherbeny/CAN-Bus-hacking"]]
     },
@@ -191,7 +191,8 @@
       sections: [
         ["The experience", "Players draw a prompted object while the classifier updates its prediction. The model can reject uncertain predictions rather than forcing a guess."],
         ["Models", "The baseline is a NumPy network with one ReLU hidden layer, softmax output, cross-entropy loss, L2 regularization, and mini-batch SGD. The CNN uses two convolutional blocks with 32 and 64 channels, ReLU, max pooling, dropout, and fully connected layers."],
-        ["Data and evaluation", "Uses Google's Quick, Draw! bitmap dataset for 10 known categories and an additional other class. Three categories are held out as unseen examples to evaluate rejection. Validation data is used for model selection and confidence-threshold calibration."],
+        ["Data and evaluation", "Uses Google's Quick, Draw! bitmap dataset for 10 known categories and an additional other class. Airplane, guitar, and snake are held out as unseen examples. Validation data selects the CNN checkpoint and calibrates the rejection threshold at the 10th percentile of maximum known-class validation confidence."],
+        ["Evaluation status", "The evaluation script reports test accuracy, a confusion matrix, known- and unknown-class rejection rates, and AUROC for known-vs-unknown detection. The README does not publish final metric values yet, so no performance score is claimed."],
         ["Engineering note", "The ML repository contains the data preparation, training, and evaluation pipeline; the browser game is hosted separately. Anonymous interaction events are logged, while drawings are not stored."]
       ],
       links: [["Play the game", "https://mariam-elsherbeny.github.io/web/"], ["ML source code", "https://github.com/mariam-elsherbeny/doodle-duel"]]
@@ -217,7 +218,8 @@
         ["The experience", "Users can discuss movies and TV shows, ask about plot points and characters, explore scenes, and get recommendations based on genre, mood, or franchise."],
         ["Retrieval pipeline", "Movie detection routes script-related questions into semantic retrieval. Sentence Transformer embeddings retrieve candidate passages, a cross-encoder reranks them, and neighboring chunks expand context before generation."],
         ["Generation and interface", "Gemini generates responses using the conversation and retrieved context. FastAPI streams responses to a browser-based HTML, CSS, and JavaScript interface."],
-        ["Evaluation", "The repository includes a retrieval benchmark comparing embedding-only retrieval with cross-encoder reranking using Hit@4 and Mean Reciprocal Rank. These metrics evaluate retrieval, not end-to-end answer factuality."],
+        ["Evaluation", "The repository includes a benchmark comparing embedding-only retrieval with cross-encoder reranking using Hit@4 and Mean Reciprocal Rank. These metrics measure passage retrieval, not end-to-end answer factuality; final benchmark values are not published in the README."],
+        ["Next evaluation step", "Build a separate answer-level set to assess claim support, citation correctness, and abstention when the indexed scripts do not contain an answer."],
         ["Limitations", "Script coverage and quality depend on available source material. General discussions and recommendations rely on the language model and may be incomplete or outdated."]
       ],
       links: [["Live demo", "https://movie-talk-production.up.railway.app/"], ["Source code", "https://github.com/mariam-elsherbeny/Movie-Talk"]]
