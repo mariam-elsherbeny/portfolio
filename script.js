@@ -148,6 +148,7 @@
       button.addEventListener("click", () => {
         activeStage = index;
         renderArchitecture();
+        architectureFlow.querySelectorAll("button")[index]?.focus();
       });
       architectureFlow.append(button);
     });
