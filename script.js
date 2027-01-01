@@ -72,6 +72,34 @@
     });
   }
 
+  const labTabs = [...document.querySelectorAll('[role="tab"][aria-controls]')];
+  const labPanels = labTabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
+
+  const activateLabTab = (nextTab, moveFocus = false) => {
+    labTabs.forEach((tab, index) => {
+      const selected = tab === nextTab;
+      tab.classList.toggle("is-active", selected);
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      labPanels[index]?.toggleAttribute("hidden", !selected);
+    });
+    if (moveFocus) nextTab.focus();
+  };
+
+  labTabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activateLabTab(tab));
+    tab.addEventListener("keydown", event => {
+      let nextIndex = index;
+      if (event.key === "ArrowRight") nextIndex = (index + 1) % labTabs.length;
+      else if (event.key === "ArrowLeft") nextIndex = (index - 1 + labTabs.length) % labTabs.length;
+      else if (event.key === "Home") nextIndex = 0;
+      else if (event.key === "End") nextIndex = labTabs.length - 1;
+      else return;
+      event.preventDefault();
+      activateLabTab(labTabs[nextIndex], true);
+    });
+  });
+
   const architectureProjects = {
     can: { name: "CAN Bus Attack Detector", stages: [
       ["Data", "HCRL Car-Hacking recordings contain normal traffic and DoS, Fuzzy, Gear spoofing, and RPM spoofing scenarios.", "Four attack recordings include interleaved legitimate and injected messages. The repeated normal-only segment is retained once."],
