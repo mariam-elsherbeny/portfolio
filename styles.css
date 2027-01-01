@@ -12,6 +12,17 @@
   --mono: "DM Mono",monospace;
   --sans: "DM Sans",sans-serif;
   --display: "Space Grotesk",sans-serif
+  --deep-surface: #513b57;
+  --deep-surface-text: #fff4fa;
+  --deep-surface-muted: #d2c1d4;
+  --hero-overlay-strong: rgba(255, 247, 251, .78);
+  --hero-overlay-medium: rgba(255, 247, 251, .72);
+  --hero-overlay-soft: rgba(255, 247, 251, .48);
+  --hero-overlay-fade: rgba(255, 247, 251, .12);
+  --hero-overlay-clear: rgba(255, 247, 251, .02);
+  --hero-mobile-strong: rgba(255, 247, 251, .76);
+  --hero-mobile-medium: rgba(255, 247, 251, .58);
+  --hero-mobile-soft: rgba(255, 247, 251, .22);
 }
 
 *
@@ -357,8 +368,8 @@ h2 em
 
 .button-dark
 {
-  background: var(--plum);
-  color: white
+  background: var(--deep-surface);
+  color: var(--deep-surface-text)
 }
 
 .button-dark span
@@ -395,7 +406,7 @@ h2 em
 .ticker
 {
   overflow: hidden;
-  background: var(--plum);
+  background: var(--deep-surface);
   color: #fbeaf2;
   padding: 13px 0;
   white-space: nowrap
@@ -799,8 +810,8 @@ h2 em
 
 .contact-section
 {
-  background: var(--plum);
-  color: #fff4fa;
+  background: var(--deep-surface);
+  color: var(--deep-surface-text);
   padding: 85px 0;
   overflow: hidden
 }
@@ -828,7 +839,7 @@ h2 em
 
 .contact-inner>p
 {
-  color: #d2c1d4;
+  color: var(--deep-surface-muted);
   font-size: 13px
 }
 
@@ -843,7 +854,7 @@ h2 em
 .button-light
 {
   background: #fff3f8;
-  color: var(--plum)
+  color: #513b57
 }
 
 .contact-github
@@ -941,7 +952,7 @@ h2 em
 
 .menu-toggle
 {
-    display: block
+    display: grid
   }
 
 .ticker-track
@@ -1079,7 +1090,7 @@ h2 em
 {
   width: 38px;
   height: 38px;
-  display: grid;
+  /* Display mode is defined for each control. */
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -1088,6 +1099,11 @@ h2 em
   cursor: pointer;
   font-size: 18px;
   transition: background .2s,transform .2s
+}
+
+.theme-toggle
+{
+  display: grid
 }
 
 .theme-toggle:hover,
@@ -1280,8 +1296,8 @@ button:focus-visible
 {
   padding: 10px 13px;
   border-radius: 6px;
-  background: var(--plum);
-  color: #fff;
+  background: var(--deep-surface);
+  color: var(--deep-surface-text);
   font-size: 11px;
   font-weight: 600
 }
@@ -1312,6 +1328,17 @@ html[data-theme="dark"]
   --lilac: #59465f;
   --muted: #b9aabb;
   --line: #493b4d
+  --deep-surface: #17131b;
+  --deep-surface-text: #f4eaf3;
+  --deep-surface-muted: #b9aabb;
+  --hero-overlay-strong: rgba(33, 27, 39, .84);
+  --hero-overlay-medium: rgba(33, 27, 39, .70);
+  --hero-overlay-soft: rgba(33, 27, 39, .43);
+  --hero-overlay-fade: rgba(33, 27, 39, .12);
+  --hero-overlay-clear: rgba(33, 27, 39, .02);
+  --hero-mobile-strong: rgba(33, 27, 39, .82);
+  --hero-mobile-medium: rgba(33, 27, 39, .62);
+  --hero-mobile-soft: rgba(33, 27, 39, .28);
 }
 
 html[data-theme="dark"] body
@@ -1523,61 +1550,6 @@ html[data-theme="dark"] .site-footer
   background: #fff2a0;
 }
 
-:root {
-  --deep-surface: #513b57;
-  --deep-surface-text: #fff4fa;
-  --deep-surface-muted: #d2c1d4;
-  --hero-overlay-strong: rgba(255, 247, 251, .78);
-  --hero-overlay-medium: rgba(255, 247, 251, .72);
-  --hero-overlay-soft: rgba(255, 247, 251, .48);
-  --hero-overlay-fade: rgba(255, 247, 251, .12);
-  --hero-overlay-clear: rgba(255, 247, 251, .02);
-  --hero-mobile-strong: rgba(255, 247, 251, .76);
-  --hero-mobile-medium: rgba(255, 247, 251, .58);
-  --hero-mobile-soft: rgba(255, 247, 251, .22);
-}
-
-html[data-theme="dark"] {
-  --deep-surface: #17131b;
-  --deep-surface-text: #f4eaf3;
-  --deep-surface-muted: #b9aabb;
-  --hero-overlay-strong: rgba(33, 27, 39, .84);
-  --hero-overlay-medium: rgba(33, 27, 39, .70);
-  --hero-overlay-soft: rgba(33, 27, 39, .43);
-  --hero-overlay-fade: rgba(33, 27, 39, .12);
-  --hero-overlay-clear: rgba(33, 27, 39, .02);
-  --hero-mobile-strong: rgba(33, 27, 39, .82);
-  --hero-mobile-medium: rgba(33, 27, 39, .62);
-  --hero-mobile-soft: rgba(33, 27, 39, .28);
-}
-
-.button-dark {
-  background: var(--deep-surface);
-  color: var(--deep-surface-text);
-}
-
-.ticker {
-  background: var(--deep-surface);
-}
-
-.contact-section {
-  background: var(--deep-surface);
-  color: var(--deep-surface-text);
-}
-
-.contact-inner>p {
-  color: var(--deep-surface-muted);
-}
-
-.button-light {
-  color: #513b57;
-}
-
-.case-dialog-actions a {
-  background: var(--deep-surface);
-  color: var(--deep-surface-text);
-}
-
 html[data-theme="dark"] .project-meta {
   color: #d0b9ce;
 }
@@ -1585,16 +1557,6 @@ html[data-theme="dark"] .project-meta {
 html[data-theme="dark"] .contact-spark {
   color: #59465f;
   opacity: .55;
-}
-
-.menu-toggle {
-  display: none;
-}
-
-@media (max-width: 650px) {
-  .menu-toggle {
-    display: grid;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
