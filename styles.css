@@ -1700,3 +1700,128 @@ html[data-theme="dark"] .site-footer {
     animation: none;
   }
 }
+
+
+/* Editorial hero layout: let the artwork lead instead of treating it as a small card. */
+.hero {
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  min-height: 690px;
+  gap: clamp(28px, 3.5vw, 54px);
+  padding-block: 72px 76px;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 510px;
+}
+
+.hero h1 {
+  max-width: 620px;
+  font-size: clamp(52px, 5.7vw, 78px);
+}
+
+.hero-art {
+  width: calc(100% + clamp(30px, 5vw, 76px));
+  max-width: none;
+  justify-self: end;
+  padding: 34px 18px 38px 8px;
+}
+
+.art-window {
+  padding: 10px;
+  border-radius: 16px;
+  box-shadow: 0 28px 85px rgba(81, 59, 87, .17);
+}
+
+.art-window img {
+  width: 100%;
+  max-height: none;
+  aspect-ratio: 1.12 / 1;
+  object-fit: cover;
+  object-position: center;
+}
+
+.art-caption {
+  padding: 12px 8px 4px;
+}
+
+.sticker-one {
+  right: -5px;
+  top: 0;
+}
+
+.sticker-two {
+  left: -12px;
+  bottom: 2px;
+}
+
+.principles b {
+  display: none;
+}
+
+.principles div {
+  padding: 15px 0;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    min-height: 600px;
+    gap: 22px;
+  }
+
+  .hero-art {
+    width: calc(100% + 20px);
+    padding-inline: 8px;
+  }
+
+  .hero h1 {
+    font-size: clamp(46px, 6vw, 64px);
+  }
+}
+
+@media (max-width: 650px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding-block: 48px 58px;
+    gap: 16px;
+  }
+
+  .hero-art {
+    grid-row: 1;
+    width: min(100%, 560px);
+    max-width: 560px;
+    justify-self: center;
+    padding: 22px 12px 28px;
+  }
+
+  .art-window img {
+    aspect-ratio: 1.12 / 1;
+    max-height: none;
+  }
+
+  .hero-copy {
+    grid-row: 2;
+  }
+
+  .hero h1 {
+    font-size: clamp(45px, 12vw, 64px);
+  }
+
+  .hero-foot {
+    margin-top: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art::before,
+  .art-window,
+  .sticker-one,
+  .sticker-two,
+  .spark-one,
+  .spark-two {
+    animation: none;
+  }
+}
