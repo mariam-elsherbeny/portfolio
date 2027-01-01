@@ -35,8 +35,19 @@
     themeMeta?.setAttribute("content", dark ? "#211b27" : "#fff7fb");
   };
 
-  let savedTheme = "light";
-  try { savedTheme = localStorage.getItem("portfolio-theme") || "light"; } catch {}
+  let savedTheme = null;
+  try {
+    const storedTheme = localStorage.getItem("portfolio-theme");
+    if (storedTheme === "light" || storedTheme === "dark") {
+      savedTheme = storedTheme;
+    }
+  } catch {}
+
+  if (!savedTheme) {
+    const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)")?.matches ?? false;
+    savedTheme = prefersDark ? "dark" : "light";
+  }
+
   applyTheme(savedTheme);
   themeToggle?.addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
@@ -126,7 +137,6 @@
 
   const closeDialog = () => {
     if (dialog?.open) dialog.close();
-    lastTrigger?.focus();
   };
 
   document.querySelectorAll(".case-study-trigger").forEach(button => {

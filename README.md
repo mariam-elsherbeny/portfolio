@@ -1,6 +1,6 @@
 # Mariam Elsherbeny — Portfolio
 
-Personal portfolio showcasing selected work in machine learning, deep learning, computer vision, and applied AI.
+Personal portfolio showcasing selected work in machine learning, deep learning, and applied AI.
 
 ## Features
 
