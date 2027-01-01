@@ -1485,8 +1485,8 @@ html[data-theme="dark"] .site-footer
   z-index: 100;
   padding: 10px 14px;
   border-radius: 6px;
-  background: var(--plum);
-  color: #fff;
+  background: var(--deep-surface);
+  color: var(--deep-surface-text);
   transform: translateY(-160%);
   transition: transform .2s
 }
