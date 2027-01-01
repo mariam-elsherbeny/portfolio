@@ -72,6 +72,104 @@
     });
   }
 
+  const architectureProjects = {
+    can: { name: "CAN Bus Attack Detector", stages: [
+      ["Data", "HCRL Car-Hacking recordings contain normal traffic and DoS, Fuzzy, Gear spoofing, and RPM spoofing scenarios.", "Four attack recordings include interleaved legitimate and injected messages. The repeated normal-only segment is retained once."],
+      ["Preparation", "Parse variable-length CAN rows, respect recording boundaries, and preserve chronological order.", "The recordings are split into contiguous 70% train, 15% validation, and 15% test blocks to reduce neighbouring-message leakage."],
+      ["Features", "Build 34 causal features from the current frame and preceding traffic: timing, per-ID rhythm, frequency, payload changes, payload shape, and identity.", "No future messages are used, so the same feature extractor can run incrementally in the API."],
+      ["Models", "Train four independent LightGBM classifiers for DoS, Fuzzy, Gear, and RPM. A second model set removes all 17 payload features.", "Separate detectors are used because cross-attack transfer tests showed that the learned patterns are attack-specific."],
+      ["Evaluation", "Select thresholds on validation data; report held-out message F1, attack-episode detection, alert latency, and false alerts.", "Full-model F1 was 1.000 for all four attacks. Payload ablations exposed fixed-value shortcuts and many Gear/RPM message false positives."],
+      ["Serving & UI", "A FastAPI service runs incremental feature extraction and K-within-T alert logic. A browser dashboard replays recordings and plots detector activity.", "The public demo replays recorded data; it is not connected to a physical vehicle or live CAN hardware."]
+    ]},
+    doodle: { name: "Doodle Duel", stages: [
+      ["Data", "Google Quick, Draw! bitmap sketches are used for 10 known classes plus an additional other class.", "Airplane, guitar, and snake are held out as unseen categories for rejection evaluation."],
+      ["Preparation", "Crop the drawing, preserve its aspect ratio while resizing, centre it on a 28 × 28 canvas, and normalize pixels.", "Each known category uses 4,500 training, 750 validation, and 750 test examples."],
+      ["Models", "Compare a NumPy neural network with one ReLU hidden layer against a PyTorch CNN with two convolutional blocks.", "The CNN uses 32 and 64 channels, max pooling, dropout, and fully connected layers."],
+      ["Calibration", "Select the best CNN checkpoint on validation accuracy and calibrate the rejection threshold using known-class validation confidence.", "The threshold is set to the 10th percentile of maximum known-class validation confidence."],
+      ["Evaluation", "The evaluation script reports test accuracy, confusion matrix, known/unknown rejection rates, and AUROC for known-vs-unknown detection.", "Final metrics are not published in the README yet, so the portfolio does not claim a score."],
+      ["Game UI", "The browser game sends the current sketch through its prediction flow and compares the prediction with the prompt.", "Anonymous interaction events are logged; drawings are not stored. The ML pipeline lives in a separate repository."]
+    ]},
+    twin: { name: "Heart & Lung Digital Twin", stages: [
+      ["Inputs", "A research prototype presents patient-style records and simulated vital signs.", "Patient data and vitals are simulated, not collected from real clinical monitoring."],
+      ["Data & rules", "Heart-condition labels feed a classification workflow; lung states are determined through clinical-style rules.", "The two organ components do not use the same prediction method."],
+      ["Model", "A PyTorch neural network classifies heart condition into Normal, Abnormal, or Heart Failure.", "The public static demo runs an exported model in the browser."],
+      ["3D simulation", "Three.js renders heart and lung models with animated heartbeat, breathing, and changing vitals.", "The 3D interaction communicates a simulation, not a validated physiological model."],
+      ["Evaluation", "The project was recognized with 2nd place nationwide at Abdaa 13.", "The portfolio does not present the prototype as a clinically validated diagnostic system."],
+      ["Application", "FastAPI, SQLite, Three.js, and GLB organ models form the full application architecture.", "The public static demo is hosted separately on GitHub Pages. This is a research prototype, not a medical device."]
+    ]},
+    movie: { name: "MovieTalk", stages: [
+      ["Input", "A user asks about a movie, character, plot point, scene, or recommendation.", "Movie detection routes script-grounded questions into retrieval; general discussion can skip retrieval."],
+      ["Preparation", "Scripts are collected, normalized, and divided into 100-word chunks with 20-word overlap.", "Script collection checks robots.txt; generated index files are not committed to the repository."],
+      ["Retrieval", "all-MiniLM-L6-v2 embeds the query and retrieves up to 20 candidate script chunks.", "Normalized embeddings support similarity search over the indexed script collection."],
+      ["Reranking", "cross-encoder/ms-marco-MiniLM-L-6-v2 reranks candidates; the top passages are expanded with neighbouring context.", "The benchmark compares embedding-only retrieval with reranking."],
+      ["Evaluation", "Hit@4 and MRR measure whether expected passages appear and how highly the first relevant passage ranks.", "The benchmark measures retrieval, not end-to-end answer factuality. No benchmark numbers are published in the README."],
+      ["Generation & UI", "Gemini receives conversation history and retrieved context. FastAPI streams the response to the browser interface.", "The assistant can show retrieved passages, but script availability and quality remain limitations."]
+    ]},
+    arxiv: { name: "arXiv Reading Desk", stages: [
+      ["Data", "Stream arXiv metadata and keep recent papers from cs.CL, cs.LG, and cs.AI, starting in 2022.", "The notebook caps the initial collection at 50,000 papers."],
+      ["Preparation", "Keep paper IDs, titles, abstracts, categories, authors, and update dates; remove missing abstracts and duplicate titles.", "Titles and abstracts are whitespace-normalized before indexing."],
+      ["Embeddings", "Encode paper abstracts with all-MiniLM-L6-v2 using normalized embeddings.", "The notebook uses batches of 128 to build the paper vectors."],
+      ["Index", "Store vectors in a FAISS IndexFlatIP index; normalized vectors make inner product equivalent to cosine similarity.", "Paper metadata is saved separately in papers.parquet."],
+      ["Evaluation", "A known-item check queries sampled paper titles and checks whether each paper's own abstract appears in the top 1, 5, or 10.", "The notebook explicitly calls this an optimistic test; it is not a real user-question benchmark, and no result is published."],
+      ["Answer & UI", "Qwen2.5-7B-Instruct answers from retrieved abstracts and cites sources by numbered arXiv paper cards.", "The prompt asks the model to answer only from retrieved papers and say when they do not cover the question."]
+    ]},
+    ar2sql: { name: "Arabic Text-to-SQL", stages: [
+      ["Data", "Use Arabic Spider examples with Arabic questions, database IDs, schemas, and reference SQL.", "Examples are retained only when their corresponding SQLite database exists."],
+      ["Schema", "Extract SQLite table definitions from sqlite_master and include the relevant schema with each Arabic question.", "Examples that exceed the 1,536-token context limit are removed rather than truncating the target SQL."],
+      ["Base model", "Start from Qwen2.5-Coder-1.5B-Instruct loaded in 4-bit NF4 quantization.", "The notebook uses a single T4 GPU and Hugging Face Transformers."],
+      ["Fine-tuning", "Use supervised fine-tuning with QLoRA via PEFT and TRL; LoRA rank 16, alpha 32, and dropout 0.05.", "The current notebook config uses two epochs and a learning rate of 2e-4."],
+      ["Evaluation", "Compare the result rows from generated SQL with the rows returned by the reference query, ignoring row order.", "The split is by database, so test schemas are excluded from training. Final scores are not published yet."],
+      ["Execution", "Run SQLite queries read-only with a five-second progress timeout and compare their result sets.", "Execution accuracy measures query behavior on the selected databases, not SQL string similarity."]
+    ]}
+  };
+
+  const architectureButtons = document.querySelectorAll("[data-architecture-project]");
+  const architectureFlow = document.querySelector("#architecture-flow");
+  const architectureProjectName = document.querySelector("#architecture-project-name");
+  const architectureStepIndex = document.querySelector("#architecture-step-index");
+  const architectureStepTitle = document.querySelector("#architecture-step-title");
+  const architectureStepCopy = document.querySelector("#architecture-step-copy");
+  const architectureStepNote = document.querySelector("#architecture-step-note");
+  let activeArchitecture = "can";
+  let activeStage = 0;
+
+  const renderArchitecture = () => {
+    const project = architectureProjects[activeArchitecture];
+    if (!project || !architectureFlow) return;
+    architectureProjectName.textContent = project.name;
+    architectureFlow.replaceChildren();
+    project.stages.forEach(([label], index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "architecture-stage" + (index === activeStage ? " is-active" : "");
+      button.setAttribute("aria-pressed", String(index === activeStage));
+      button.innerHTML = '<span class="architecture-stage-number">0' + (index + 1) + '</span><span class="architecture-stage-label"></span>';
+      button.querySelector(".architecture-stage-label").textContent = label;
+      button.addEventListener("click", () => {
+        activeStage = index;
+        renderArchitecture();
+      });
+      architectureFlow.append(button);
+    });
+    const [label, copy, note] = project.stages[activeStage];
+    architectureStepIndex.textContent = "STEP 0" + (activeStage + 1) + " / " + label.toUpperCase();
+    architectureStepTitle.textContent = label;
+    architectureStepCopy.textContent = copy;
+    architectureStepNote.textContent = note;
+  };
+
+  architectureButtons.forEach(button => button.addEventListener("click", () => {
+    activeArchitecture = button.dataset.architectureProject;
+    activeStage = 0;
+    architectureButtons.forEach(item => {
+      const selected = item === button;
+      item.classList.toggle("is-active", selected);
+      item.setAttribute("aria-pressed", String(selected));
+    });
+    renderArchitecture();
+  }));
+  renderArchitecture();
+
   const caseStudies = {
     can: {
       kicker: "01 / APPLIED MACHINE LEARNING",
