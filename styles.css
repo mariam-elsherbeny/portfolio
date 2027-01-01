@@ -1700,3 +1700,97 @@ html[data-theme="dark"] .site-footer {
     animation: none;
   }
 }
+
+
+/* Final refinement: give the hero artwork real visual weight. */
+.hero {
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  gap: clamp(28px, 3.5vw, 52px);
+  min-height: 680px;
+  padding-block: 72px 78px;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-art {
+  width: 100%;
+  max-width: 700px;
+  padding: 22px 0 30px 10px;
+}
+
+.art-window {
+  width: 100%;
+  padding: 9px;
+  border-radius: 15px;
+  transform: rotate(0);
+  animation: window-drift 8s ease-in-out infinite;
+}
+
+.art-window img {
+  display: block;
+  width: 100%;
+  height: clamp(390px, 43vw, 550px);
+  max-height: none;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 7px;
+}
+
+.window-bar {
+  min-height: 30px;
+}
+
+.hero-art:hover .art-window {
+  transform: translateY(-5px);
+}
+
+.hero-foot {
+  margin-top: 46px;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 22px;
+    min-height: 600px;
+  }
+
+  .art-window img {
+    height: clamp(340px, 46vw, 450px);
+  }
+}
+
+@media (max-width: 650px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-block: 42px 58px;
+  }
+
+  .hero-art {
+    width: min(100%, 540px);
+    max-width: 540px;
+    padding: 16px 8px 24px;
+  }
+
+  .art-window img {
+    height: auto;
+    max-height: none;
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero-copy {
+    order: 1;
+  }
+
+  .hero-art {
+    order: 0;
+  }
+
+  .hero-foot {
+    margin-top: 34px;
+  }
+}
