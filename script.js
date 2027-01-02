@@ -444,7 +444,7 @@
           setPose(isWalking ? "walk" : "sit");
           scheduleAction();
         }, action.duration);
-      }, 6500 + Math.random() * 5000);
+      }, 4800 + Math.random() * 3500);
     };
 
     const onScroll = () => {
