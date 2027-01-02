@@ -333,11 +333,11 @@
     let actionActive = false;
 
     const setPose = pose => {
-      companion.dataset.pose = reduceMotion.matches ? "sit" : pose;
+      companion.dataset.pose = pose;
     };
 
     const speak = message => {
-      if (!speech || reduceMotion.matches) return;
+      if (!speech) return;
       speech.textContent = message;
       speech.classList.add("is-visible");
       window.clearTimeout(speechTimer);
@@ -419,7 +419,6 @@
     };
 
     const scheduleAction = () => {
-      if (reduceMotion.matches) return;
       window.clearTimeout(actionTimer);
       actionTimer = window.setTimeout(() => {
         if (isWalking) {
@@ -430,6 +429,7 @@
         const actions = [
           { pose: "wave", message: "hey there!", duration: 2100 },
           { pose: "play", message: "investigating...", duration: 2300 },
+          { pose: "stretch", message: "big stretch!", duration: 1900 },
           { pose: "sleep", message: "tiny recharge. zzz", duration: 3400 },
           { pose: "pounce", message: "found a bug!", duration: 1900 }
         ];
@@ -448,7 +448,6 @@
     };
 
     const onScroll = () => {
-      if (reduceMotion.matches) return;
       updatePosition();
       isWalking = true;
       if (!actionActive) setPose("walk");
@@ -473,21 +472,10 @@
     });
 
     scheduleAction();
-    reduceMotion.addEventListener?.("change", event => {
-      if (event.matches) {
-        window.clearTimeout(actionTimer);
-        window.clearTimeout(actionEndTimer);
-        window.clearTimeout(walkTimer);
-        window.clearTimeout(speechTimer);
-        if (animationFrame) window.cancelAnimationFrame(animationFrame);
-        animationFrame = 0;
-        speech?.classList.remove("is-visible");
-        setPose("sit");
-        findTarget();
-        animateToTarget();
-      } else {
-        scheduleAction();
-      }
+    reduceMotion.addEventListener?.("change", () => {
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
+      updatePosition();
     });
   }
 
