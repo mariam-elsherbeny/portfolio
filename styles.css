@@ -1881,72 +1881,177 @@ html[data-theme="dark"] .lab-tab.is-active {
 }
 
 
-/* Pixel cat companion: follows the active section without blocking content. */
+/* Pixel cat companion: sprite-based poses and a continuous scroll path. */
 .pixel-companion {
-  --cat-x: calc(100vw - 112px);
-  --cat-y: calc(100vh - 112px);
   position: fixed;
-  z-index: 12;
   top: 0;
   left: 0;
-  width: 88px;
-  height: 74px;
+  z-index: 14;
+  width: 112px;
+  height: 112px;
   pointer-events: none;
-  transform: translate3d(var(--cat-x),var(--cat-y),0);
-  transition: transform .9s cubic-bezier(.2,.75,.25,1);
-  filter: drop-shadow(0 5px 5px rgba(53,35,61,.16));
-  opacity: .96;
+  opacity: 0;
+  transform: translate3d(-160px, -160px, 0);
+  transition: opacity .28s ease;
+  will-change: transform;
 }
-.pixel-companion[data-scene="hero"] { --cat-x: calc(100vw - 112px); --cat-y: calc(100vh - 112px); }
-.pixel-companion[data-scene="work"] { --cat-x: 18px; --cat-y: calc(100vh - 112px); }
-.pixel-companion[data-scene="lab"] { --cat-x: calc(100vw - 112px); --cat-y: clamp(88px,18vh,170px); }
-.pixel-companion[data-scene="about"] { --cat-x: 20px; --cat-y: calc(100vh - 112px); }
-.pixel-companion[data-scene="contact"] { --cat-x: calc(100vw - 112px); --cat-y: calc(100vh - 112px); }
 
-.pixel-cat { display: block; width: 88px; height: 72px; overflow: visible; shape-rendering: crispEdges; }
-.cat-tail { transform-box: fill-box; transform-origin: 65% 80%; animation: cat-tail-sway 2.4s ease-in-out infinite; }
-.cat-wave-paw,.cat-sleep-z,.cat-eyelid { opacity: 0; }
-.cat-wave-paw { transform-box: fill-box; transform-origin: 15% 90%; }
+.pixel-companion.is-ready {
+  opacity: .98;
+}
+
+.cat-character,
+.cat-sprite {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cat-character {
+  transform-origin: center center;
+}
+
+.pixel-companion[data-direction="left"] .cat-character {
+  transform: scaleX(-1);
+}
+
+.cat-sprite {
+  background-image: url("assets/pixel-cat-sprites.webp");
+  background-repeat: no-repeat;
+  background-size: 400% 200%;
+  background-position: 100% 0;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 5px 5px rgba(56, 37, 62, .18));
+}
+
+.pixel-companion[data-pose="sit"] .cat-sprite {
+  background-position: 100% 0;
+}
+
+.pixel-companion[data-pose="walk"] .cat-sprite {
+  animation:
+    cat-walk-frames .34s steps(1, end) infinite,
+    cat-walk-bob .34s ease-in-out infinite;
+}
+
+.pixel-companion[data-pose="wave"] .cat-sprite {
+  background-position: 66.666% 0;
+  animation: cat-wave .72s ease-in-out infinite;
+}
+
+.pixel-companion[data-pose="play"] .cat-sprite {
+  background-position: 0 100%;
+  animation: cat-play .9s ease-in-out infinite;
+}
+
+.pixel-companion[data-pose="sleep"] .cat-sprite {
+  background-position: 33.333% 100%;
+  animation: cat-breathe 1.8s ease-in-out infinite;
+}
+
+.pixel-companion[data-pose="pounce"] .cat-sprite {
+  background-position: 66.666% 100%;
+  animation: cat-pounce .72s ease-in-out infinite;
+}
+
 .cat-speech {
-  position: absolute; right: 50px; bottom: 58px; max-width: 112px;
-  padding: 5px 8px; border: 1px solid rgba(81,59,87,.22); border-radius: 8px 8px 2px 8px;
-  background: var(--paper); color: var(--ink); font: 10px/1.2 var(--mono);
-  white-space: nowrap; opacity: 0; transform: translateY(5px) scale(.94);
-  transition: opacity .18s ease,transform .18s ease;
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  z-index: 1;
+  max-width: 150px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 10px 10px 10px 3px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 5px 18px rgba(55, 36, 61, .11);
+  font: 10px/1.3 var(--mono);
+  white-space: normal;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 5px) scale(.96);
+  transition: opacity .2s ease, transform .2s ease;
 }
-.cat-speech.is-visible { opacity: 1; transform: translateY(0) scale(1); }
-.pixel-companion.is-walking .pixel-cat { animation: cat-walk .48s ease-in-out infinite alternate; }
-.pixel-companion.is-blinking .cat-eye { opacity: 0; }
-.pixel-companion.is-blinking .cat-eyelid { opacity: 1; }
-.pixel-companion.is-waving .cat-rest-paw { opacity: 0; }
-.pixel-companion.is-waving .cat-wave-paw { opacity: 1; animation: cat-wave .55s ease-in-out 3; }
-.pixel-companion.is-sleeping .cat-eye { opacity: 0; }
-.pixel-companion.is-sleeping .cat-sleep-z { opacity: 1; animation: cat-zzz 1.1s ease-in-out infinite; }
-.pixel-companion.is-sleeping .cat-tail { animation-duration: 4s; }
-.pixel-companion.is-stretching .cat-body { transform-box: fill-box; transform-origin: bottom center; animation: cat-stretch .9s ease-in-out 2; }
-.pixel-companion.is-playing .pixel-cat { animation: cat-pounce .65s ease-in-out 2; }
-.pixel-companion.is-playing .cat-sparkles { animation: cat-sparkle .65s ease-in-out 2; }
 
-@keyframes cat-tail-sway { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(9deg); } }
-@keyframes cat-walk { from { transform: translateY(0) rotate(-1deg); } to { transform: translateY(-4px) rotate(1deg); } }
-@keyframes cat-wave { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(24deg) translateY(-2px); } }
-@keyframes cat-zzz { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-@keyframes cat-stretch { 0%,100% { transform: scaleX(1) scaleY(1); } 50% { transform: scaleX(1.08) scaleY(.91) translateY(3px); } }
-@keyframes cat-pounce { 0%,100% { transform: translateY(0); } 45% { transform: translateY(-9px) rotate(-3deg); } }
-@keyframes cat-sparkle { 0%,100% { opacity: .4; } 50% { opacity: 1; } }
+.cat-speech.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
 
-html[data-theme="dark"] .pixel-companion { filter: drop-shadow(0 5px 7px rgba(0,0,0,.38)); }
-html[data-theme="dark"] .cat-speech { border-color: #6f5878; background: #302638; color: #f4eaf3; }
+.pixel-companion[data-pose="sleep"]::after {
+  content: "z z";
+  position: absolute;
+  top: -2px;
+  right: 12px;
+  color: var(--rose);
+  font: 700 13px/1 var(--display);
+  letter-spacing: 2px;
+  animation: cat-zzz 1.2s ease-in-out infinite;
+}
+
+@keyframes cat-walk-frames {
+  0%, 49% { background-position: 0 0; }
+  50%, 100% { background-position: 33.333% 0; }
+}
+
+@keyframes cat-walk-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes cat-wave {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-4px) rotate(-2deg); }
+}
+
+@keyframes cat-play {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  35% { transform: translateY(-5px) rotate(2deg); }
+  70% { transform: translateY(1px) rotate(-2deg); }
+}
+
+@keyframes cat-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(.96) translateY(2px); }
+}
+
+@keyframes cat-pounce {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  45% { transform: translateY(-9px) rotate(-3deg); }
+  70% { transform: translateY(1px) rotate(2deg); }
+}
+
+@keyframes cat-zzz {
+  0%, 100% { opacity: .45; transform: translate(0, 2px); }
+  50% { opacity: 1; transform: translate(3px, -5px); }
+}
+
+html[data-theme="dark"] .cat-sprite {
+  filter: drop-shadow(0 5px 7px rgba(0, 0, 0, .38));
+}
 
 @media (max-width: 650px) {
-  .pixel-companion { width: 68px; height: 58px; transform: translate3d(var(--cat-x),var(--cat-y),0) scale(.78); transform-origin: top left; }
-  .pixel-companion[data-scene="hero"],.pixel-companion[data-scene="lab"],.pixel-companion[data-scene="contact"] { --cat-x: calc(100vw - 78px); --cat-y: calc(100vh - 100px); }
-  .pixel-companion[data-scene="work"],.pixel-companion[data-scene="about"] { --cat-x: 8px; --cat-y: calc(100vh - 100px); }
-  .cat-speech { right: 45px; bottom: 50px; font-size: 9px; }
+  .pixel-companion {
+    width: 88px;
+    height: 88px;
+  }
+
+  .cat-speech {
+    top: -26px;
+    left: 50%;
+    max-width: 128px;
+    padding: 5px 7px;
+    font-size: 9px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pixel-companion { transition: none; }
-  .pixel-cat,.cat-tail,.cat-sleep-z,.cat-wave-paw,.cat-sparkles,.cat-body { animation: none !important; }
-  .cat-speech { transition: none; }
+  .pixel-companion {
+    transition: none;
+  }
+
+  .cat-speech {
+    transition: none;
+  }
 }
