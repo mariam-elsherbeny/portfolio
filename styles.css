@@ -1924,8 +1924,9 @@ html[data-theme="dark"] .lab-tab.is-active {
   filter: drop-shadow(0 5px 5px rgba(56, 37, 62, .18));
 }
 
+/* Sprite sheet order: walk 1, walk 2, wave, sleep / stretch, groom, pounce, sit. */
 .pixel-companion[data-pose="sit"] .cat-sprite {
-  background-position: 100% 0;
+  background-position: 100% 100%;
 }
 
 .pixel-companion[data-pose="walk"] .cat-sprite {
@@ -1940,17 +1941,22 @@ html[data-theme="dark"] .lab-tab.is-active {
 }
 
 .pixel-companion[data-pose="play"] .cat-sprite {
-  background-position: 0 100%;
+  background-position: 66.666% 100%;
   animation: cat-play .9s ease-in-out infinite;
 }
 
+.pixel-companion[data-pose="stretch"] .cat-sprite {
+  background-position: 0 100%;
+  animation: cat-stretch .9s ease-in-out infinite;
+}
+
 .pixel-companion[data-pose="sleep"] .cat-sprite {
-  background-position: 33.333% 100%;
+  background-position: 100% 0;
   animation: cat-breathe 1.8s ease-in-out infinite;
 }
 
 .pixel-companion[data-pose="pounce"] .cat-sprite {
-  background-position: 66.666% 100%;
+  background-position: 33.333% 100%;
   animation: cat-pounce .72s ease-in-out infinite;
 }
 
@@ -2009,6 +2015,11 @@ html[data-theme="dark"] .lab-tab.is-active {
   0%, 100% { transform: translateY(0) rotate(0); }
   35% { transform: translateY(-5px) rotate(2deg); }
   70% { transform: translateY(1px) rotate(-2deg); }
+}
+
+@keyframes cat-stretch {
+  0%, 100% { transform: scaleX(1) scaleY(1); }
+  50% { transform: scaleX(1.08) scaleY(.92) translateY(3px); }
 }
 
 @keyframes cat-breathe {
