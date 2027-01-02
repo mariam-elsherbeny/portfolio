@@ -305,4 +305,90 @@
     if (event.target === dialog) closeDialog();
   });
   dialog?.addEventListener("close", () => lastTrigger?.focus());
+
+  // The pixel cat follows the active section and occasionally changes pose.
+  const pixelCompanion = document.querySelector("#pixel-companion");
+  if (pixelCompanion) {
+    const speech = pixelCompanion.querySelector("#cat-speech");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sceneTargets = [
+      [document.querySelector(".hero"), "hero"],
+      [document.querySelector("#work"), "work"],
+      [document.querySelector("#lab"), "lab"],
+      [document.querySelector("#about"), "about"],
+      [document.querySelector("#contact"), "contact"]
+    ].filter(([element]) => element);
+
+    let walkTimer = 0;
+    let actionTimer = 0;
+    let speechTimer = 0;
+    let currentScene = "hero";
+
+    const saySomething = message => {
+      if (!speech || reduceMotion.matches) return;
+      speech.textContent = message;
+      speech.classList.add("is-visible");
+      window.clearTimeout(speechTimer);
+      speechTimer = window.setTimeout(() => speech.classList.remove("is-visible"), 1550);
+    };
+
+    const setScene = scene => {
+      if (!scene || scene === currentScene) return;
+      currentScene = scene;
+      pixelCompanion.dataset.scene = scene;
+      if (!reduceMotion.matches) {
+        pixelCompanion.classList.add("is-walking");
+        window.clearTimeout(walkTimer);
+        walkTimer = window.setTimeout(() => pixelCompanion.classList.remove("is-walking"), 950);
+      }
+    };
+
+    if ("IntersectionObserver" in window) {
+      const sceneObserver = new IntersectionObserver(entries => {
+        const visible = entries.filter(entry => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length) {
+          const target = sceneTargets.find(([element]) => element === visible[0].target);
+          if (target) setScene(target[1]);
+        }
+      }, { rootMargin: "-28% 0px -42% 0px", threshold: [0, .15, .35, .6] });
+      sceneTargets.forEach(([element]) => sceneObserver.observe(element));
+    }
+
+    const actions = [
+      ["is-blinking", "blink", 380],
+      ["is-waving", "hi!", 1750],
+      ["is-sleeping", "purr... zzz", 2600],
+      ["is-stretching", "big stretch", 1900],
+      ["is-playing", "✨", 1450]
+    ];
+
+    const scheduleAction = () => {
+      if (reduceMotion.matches) return;
+      const delay = 4200 + Math.random() * 4200;
+      actionTimer = window.setTimeout(() => {
+        const [className, phrase, duration] = actions[Math.floor(Math.random() * actions.length)];
+        pixelCompanion.classList.add(className);
+        if (phrase !== "blink") saySomething(phrase);
+        window.setTimeout(() => {
+          pixelCompanion.classList.remove(className);
+          scheduleAction();
+        }, duration);
+      }, delay);
+    };
+
+    scheduleAction();
+    reduceMotion.addEventListener?.("change", event => {
+      if (event.matches) {
+        window.clearTimeout(actionTimer);
+        window.clearTimeout(walkTimer);
+        window.clearTimeout(speechTimer);
+        pixelCompanion.classList.remove("is-walking","is-blinking","is-waving","is-sleeping","is-stretching","is-playing");
+        speech?.classList.remove("is-visible");
+      } else {
+        scheduleAction();
+      }
+    });
+  }
+
 })();
