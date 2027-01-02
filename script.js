@@ -333,7 +333,7 @@
     let actionActive = false;
 
     const setPose = pose => {
-      companion.dataset.pose = pose;
+      companion.dataset.pose = reduceMotion.matches ? "sit" : pose;
     };
 
     const speak = message => {
@@ -448,6 +448,7 @@
     };
 
     const onScroll = () => {
+      if (reduceMotion.matches) return;
       updatePosition();
       isWalking = true;
       if (!actionActive) setPose("walk");
