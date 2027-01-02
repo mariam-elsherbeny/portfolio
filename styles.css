@@ -1900,8 +1900,8 @@ html[data-theme="dark"] .lab-tab.is-active {
 .pixel-companion[data-scene="hero"] { --cat-x: calc(100vw - 112px); --cat-y: calc(100vh - 112px); }
 .pixel-companion[data-scene="work"] { --cat-x: 18px; --cat-y: calc(100vh - 112px); }
 .pixel-companion[data-scene="lab"] { --cat-x: calc(100vw - 112px); --cat-y: clamp(88px,18vh,170px); }
-.pixel-companion[data-scene="about"] { --cat-x: 20px; --cat-y: clamp(100px,42vh,440px); }
-.pixel-companion[data-scene="contact"] { --cat-x: calc(100vw - 112px); --cat-y: clamp(100px,30vh,330px); }
+.pixel-companion[data-scene="about"] { --cat-x: 20px; --cat-y: calc(100vh - 112px); }
+.pixel-companion[data-scene="contact"] { --cat-x: calc(100vw - 112px); --cat-y: calc(100vh - 112px); }
 
 .pixel-cat { display: block; width: 88px; height: 72px; overflow: visible; shape-rendering: crispEdges; }
 .cat-tail { transform-box: fill-box; transform-origin: 65% 80%; animation: cat-tail-sway 2.4s ease-in-out infinite; }
