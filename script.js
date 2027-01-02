@@ -305,4 +305,189 @@
     if (event.target === dialog) closeDialog();
   });
   dialog?.addEventListener("close", () => lastTrigger?.focus());
+
+  // Pixel companion: smoothly tracks page progress and plays occasional idle actions.
+  const companion = document.querySelector("#pixel-companion");
+  if (companion) {
+    const speech = companion.querySelector("#cat-speech");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const path = [
+      { element: document.querySelector(".hero"), x: 0.68, lift: 0 },
+      { element: document.querySelector("#work"), x: 0.30, lift: 8 },
+      { element: document.querySelector("#lab"), x: 0.68, lift: -5 },
+      { element: document.querySelector("#about"), x: 0.36, lift: 5 },
+      { element: document.querySelector("#contact"), x: 0.69, lift: -3 }
+    ].filter(point => point.element);
+
+    let anchors = [];
+    let currentX = 0;
+    let currentY = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let animationFrame = 0;
+    let walkTimer = 0;
+    let actionTimer = 0;
+    let actionEndTimer = 0;
+    let speechTimer = 0;
+    let isWalking = false;
+    let actionActive = false;
+
+    const setPose = pose => {
+      companion.dataset.pose = pose;
+    };
+
+    const speak = message => {
+      if (!speech || reduceMotion.matches) return;
+      speech.textContent = message;
+      speech.classList.add("is-visible");
+      window.clearTimeout(speechTimer);
+      speechTimer = window.setTimeout(() => speech.classList.remove("is-visible"), 1900);
+    };
+
+    const measurePath = () => {
+      anchors = path.map(point => ({
+        at: point.element.getBoundingClientRect().top + window.scrollY + point.element.offsetHeight / 2,
+        x: point.x,
+        lift: point.lift
+      }));
+    };
+
+    const findTarget = () => {
+      if (!anchors.length) return;
+      const reference = window.scrollY + window.innerHeight / 2;
+      let start = anchors[0];
+      let end = anchors[anchors.length - 1];
+
+      if (reference <= anchors[0].at) {
+        start = end = anchors[0];
+      } else if (reference >= anchors[anchors.length - 1].at) {
+        start = end = anchors[anchors.length - 1];
+      } else {
+        for (let index = 0; index < anchors.length - 1; index += 1) {
+          if (reference >= anchors[index].at && reference <= anchors[index + 1].at) {
+            start = anchors[index];
+            end = anchors[index + 1];
+            break;
+          }
+        }
+      }
+
+      const span = end.at - start.at;
+      const progress = span > 0 ? Math.max(0, Math.min(1, (reference - start.at) / span)) : 0;
+      const xPercent = start.x + (end.x - start.x) * progress;
+      const lift = start.lift + (end.lift - start.lift) * progress;
+      const size = companion.getBoundingClientRect().width || 112;
+      const availableWidth = Math.max(0, window.innerWidth - size - 24);
+
+      targetX = 12 + availableWidth * xPercent;
+      targetY = Math.max(8, window.innerHeight - size - 22 + lift);
+    };
+
+    const animateToTarget = () => {
+      if (reduceMotion.matches) {
+        currentX = targetX;
+        currentY = targetY;
+        companion.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+        return;
+      }
+      if (animationFrame) return;
+
+      const move = () => {
+        const deltaX = targetX - currentX;
+        const deltaY = targetY - currentY;
+        currentX += deltaX * 0.14;
+        currentY += deltaY * 0.14;
+        companion.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
+
+        if (Math.abs(deltaX) > 0.45 || Math.abs(deltaY) > 0.45) {
+          animationFrame = window.requestAnimationFrame(move);
+        } else {
+          currentX = targetX;
+          currentY = targetY;
+          companion.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+          animationFrame = 0;
+        }
+      };
+
+      animationFrame = window.requestAnimationFrame(move);
+    };
+
+    const updatePosition = () => {
+      findTarget();
+      companion.dataset.direction = targetX < currentX ? "left" : "right";
+      animateToTarget();
+    };
+
+    const scheduleAction = () => {
+      if (reduceMotion.matches) return;
+      window.clearTimeout(actionTimer);
+      actionTimer = window.setTimeout(() => {
+        if (isWalking) {
+          scheduleAction();
+          return;
+        }
+
+        const actions = [
+          { pose: "wave", message: "hey there!", duration: 2100 },
+          { pose: "play", message: "investigating...", duration: 2300 },
+          { pose: "sleep", message: "tiny recharge. zzz", duration: 3400 },
+          { pose: "pounce", message: "found a bug!", duration: 1900 }
+        ];
+        const action = actions[Math.floor(Math.random() * actions.length)];
+        actionActive = true;
+        setPose(action.pose);
+        speak(action.message);
+
+        window.clearTimeout(actionEndTimer);
+        actionEndTimer = window.setTimeout(() => {
+          actionActive = false;
+          setPose(isWalking ? "walk" : "sit");
+          scheduleAction();
+        }, action.duration);
+      }, 6500 + Math.random() * 5000);
+    };
+
+    const onScroll = () => {
+      updatePosition();
+      isWalking = true;
+      if (!actionActive) setPose("walk");
+      window.clearTimeout(walkTimer);
+      walkTimer = window.setTimeout(() => {
+        isWalking = false;
+        if (!actionActive) setPose("sit");
+      }, 520);
+    };
+
+    measurePath();
+    findTarget();
+    currentX = targetX;
+    currentY = targetY;
+    companion.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+    companion.classList.add("is-ready");
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", () => {
+      measurePath();
+      updatePosition();
+    });
+
+    scheduleAction();
+    reduceMotion.addEventListener?.("change", event => {
+      if (event.matches) {
+        window.clearTimeout(actionTimer);
+        window.clearTimeout(actionEndTimer);
+        window.clearTimeout(walkTimer);
+        window.clearTimeout(speechTimer);
+        if (animationFrame) window.cancelAnimationFrame(animationFrame);
+        animationFrame = 0;
+        speech?.classList.remove("is-visible");
+        setPose("sit");
+        findTarget();
+        animateToTarget();
+      } else {
+        scheduleAction();
+      }
+    });
+  }
+
 })();
